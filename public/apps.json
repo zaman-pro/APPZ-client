@@ -1,0 +1,399 @@
+[
+    {
+      "id": "app001",
+      "name": "Programming Hero",
+      "developer": "Programming Hero Ltd.",
+      "thumbnail": "https://i.ibb.co/sWbb4Z5/programming-hero-thumb.jpg",
+      "banner": "https://i.ibb.co/vj5rT68/programming-hero-banner.jpg",
+      "downloads": 3500000,
+      "category": "Education",
+      "rating": 4.8,
+      "description": "A fun and interactive way to learn programming. Perfect for beginners and intermediate learners.",
+      "features": [
+        "Interactive coding lessons",
+        "Real-world projects",
+        "Gamified learning experience"
+      ],
+      "reviews": [
+        {
+          "user": "coder_nadia",
+          "rating": 5,
+          "comment": "Best app for beginners! Very engaging."
+        },
+        {
+          "user": "tech_guru",
+          "rating": 4,
+          "comment": "Solid learning structure but could use more advanced content."
+        },
+        {
+          "user": "dev_john",
+          "rating": 5,
+          "comment": "Helped me land my first job in tech!"
+        }
+      ]
+    },
+    {
+      "id": "app002",
+      "name": "Khan Academy",
+      "developer": "Khan Academy",
+      "thumbnail": "https://i.ibb.co/2hQwZTG/khan-academy-thumb.jpg",
+      "banner": "https://i.ibb.co/Jt8N6Bb/khan-academy-banner.jpg",
+      "downloads": 10000000,
+      "category": "Education",
+      "rating": 4.9,
+      "description": "Free world-class education for anyone, anywhere. Learn math, science, history, and more.",
+      "features": [
+        "Extensive course library",
+        "Interactive quizzes",
+        "Offline access"
+      ],
+      "reviews": [
+        {
+          "user": "learn_with_me",
+          "rating": 5,
+          "comment": "Absolutely amazing. I use it every day!"
+        },
+        {
+          "user": "student123",
+          "rating": 5,
+          "comment": "Best educational app for school subjects."
+        },
+        {
+          "user": "quiz_master",
+          "rating": 4,
+          "comment": "Great but needs a few more subjects."
+        }
+      ]
+    },
+    {
+      "id": "app003",
+      "name": "Duolingo",
+      "developer": "Duolingo Inc.",
+      "thumbnail": "https://i.ibb.co/YXGLRwv/duolingo-thumb.jpg",
+      "banner": "https://i.ibb.co/x7kHspq/duolingo-banner.jpg",
+      "downloads": 120000000,
+      "category": "Education",
+      "rating": 4.7,
+      "description": "Learn languages in a fun and addictive way. Spanish, French, German, and more!",
+      "features": [
+        "Daily practice reminders",
+        "Speech recognition",
+        "Game-like learning experience"
+      ],
+      "reviews": [
+        {
+          "user": "polyglot_amy",
+          "rating": 5,
+          "comment": "Makes learning a new language fun!"
+        },
+        {
+          "user": "language_lover",
+          "rating": 4,
+          "comment": "Great app, but ads can be annoying."
+        },
+        {
+          "user": "japantrip2025",
+          "rating": 5,
+          "comment": "Helped me prepare for my Japan trip!"
+        }
+      ]
+    },
+    {
+      "id": "app004",
+      "name": "Asphalt 9: Legends",
+      "developer": "Gameloft",
+      "thumbnail": "https://i.ibb.co/tDKzC4n/asphalt9-thumb.jpg",
+      "banner": "https://i.ibb.co/Zg4vwJn/asphalt9-banner.jpg",
+      "downloads": 70000000,
+      "category": "Gaming",
+      "rating": 4.5,
+      "description": "High-octane street racing with stunning graphics and multiplayer action.",
+      "features": [
+        "Real-world cars",
+        "Multiplayer mode",
+        "Intense graphics"
+      ],
+      "reviews": [
+        {
+          "user": "racerboy",
+          "rating": 5,
+          "comment": "The best racing game on mobile!"
+        },
+        {
+          "user": "fastfury",
+          "rating": 4,
+          "comment": "Graphics are amazing, but gameplay gets repetitive."
+        },
+        {
+          "user": "nitrojack",
+          "rating": 5,
+          "comment": "Feels like console-level racing."
+        }
+      ]
+    },
+    {
+      "id": "app005",
+      "name": "Clash Royale",
+      "developer": "Supercell",
+      "thumbnail": "https://i.ibb.co/3RQ6YjY/clash-royale-thumb.jpg",
+      "banner": "https://i.ibb.co/zJgHqcp/clash-royale-banner.jpg",
+      "downloads": 100000000,
+      "category": "Gaming",
+      "rating": 4.3,
+      "description": "Real-time multiplayer battles with strategy and action.",
+      "features": [
+        "Live PvP battles",
+        "Unique card collecting",
+        "Clan system"
+      ],
+      "reviews": [
+        {
+          "user": "kingdom_warrior",
+          "rating": 5,
+          "comment": "Highly addictive and well-balanced."
+        },
+        {
+          "user": "clan_master",
+          "rating": 4,
+          "comment": "Great gameplay but matchmaking needs work."
+        },
+        {
+          "user": "tower_crusher",
+          "rating": 3,
+          "comment": "Too many pay-to-win players."
+        }
+      ]
+    },
+    {
+      "id": "app006",
+      "name": "Among Us",
+      "developer": "Innersloth LLC",
+      "thumbnail": "https://i.ibb.co/YdfpXgZ/among-us-thumb.jpg",
+      "banner": "https://i.ibb.co/x5J4tn5/among-us-banner.jpg",
+      "downloads": 500000000,
+      "category": "Gaming",
+      "rating": 4.4,
+      "description": "A game of teamwork and betrayal in space!",
+      "features": [
+        "Online multiplayer",
+        "Custom lobbies",
+        "Fun social deception gameplay"
+      ],
+      "reviews": [
+        {
+          "user": "sus_detective",
+          "rating": 5,
+          "comment": "So much fun with friends!"
+        },
+        {
+          "user": "imposter_pro",
+          "rating": 4,
+          "comment": "Wish it had more maps."
+        },
+        {
+          "user": "crewmate_7",
+          "rating": 4,
+          "comment": "Gets repetitive after a while."
+        }
+      ]
+    },
+    {
+      "id": "app007",
+      "name": "Notion",
+      "developer": "Notion Labs, Inc.",
+      "thumbnail": "https://i.ibb.co/m8Lf69G/notion-thumb.jpg",
+      "banner": "https://i.ibb.co/zZQ7RDR/notion-banner.jpg",
+      "downloads": 10000000,
+      "category": "Productivity",
+      "rating": 4.6,
+      "description": "An all-in-one workspace for notes, tasks, databases, and collaboration.",
+      "features": [
+        "Drag-and-drop interface",
+        "Team collaboration",
+        "Custom databases"
+      ],
+      "reviews": [
+        {
+          "user": "note_nerd",
+          "rating": 5,
+          "comment": "I run my entire life with this app!"
+        },
+        {
+          "user": "productivity_freak",
+          "rating": 4,
+          "comment": "Powerful but has a steep learning curve."
+        },
+        {
+          "user": "clean_desk",
+          "rating": 5,
+          "comment": "Perfect for managing complex projects."
+        }
+      ]
+    },
+    {
+      "id": "app008",
+      "name": "Todoist",
+      "developer": "Doist",
+      "thumbnail": "https://i.ibb.co/6nSZ9H0/todoist-thumb.jpg",
+      "banner": "https://i.ibb.co/GFdS43d/todoist-banner.jpg",
+      "downloads": 20000000,
+      "category": "Productivity",
+      "rating": 4.5,
+      "description": "Organize your tasks and projects in one place.",
+      "features": [
+        "Smart task lists",
+        "Reminders and deadlines",
+        "Collaborative task sharing"
+      ],
+      "reviews": [
+        {
+          "user": "task_ninja",
+          "rating": 5,
+          "comment": "Clean UI and great productivity boost."
+        },
+        {
+          "user": "overwhelmed_dev",
+          "rating": 4,
+          "comment": "Good but needs better calendar integration."
+        },
+        {
+          "user": "habit_hacker",
+          "rating": 5,
+          "comment": "Keeps me on track every day!"
+        }
+      ]
+    },
+    {
+      "id": "app009",
+      "name": "Google Keep",
+      "developer": "Google LLC",
+      "thumbnail": "https://i.ibb.co/7rQcZvb/google-keep-thumb.jpg",
+      "banner": "https://i.ibb.co/SrGBpzr/google-keep-banner.jpg",
+      "downloads": 100000000,
+      "category": "Productivity",
+      "rating": 4.4,
+      "description": "Quick note-taking app with sync across all devices.",
+      "features": [
+        "Voice notes",
+        "Color-coded notes",
+        "Seamless sync with Google account"
+      ],
+      "reviews": [
+        {
+          "user": "quick_notes",
+          "rating": 4,
+          "comment": "Simple and fast note-taking."
+        },
+        {
+          "user": "memory_dump",
+          "rating": 5,
+          "comment": "Great for ideas and reminders."
+        },
+        {
+          "user": "list_lady",
+          "rating": 4,
+          "comment": "Needs more formatting options."
+        }
+      ]
+    },
+    {
+      "id": "app010",
+      "name": "Lumosity",
+      "developer": "Lumos Labs, Inc.",
+      "thumbnail": "https://i.ibb.co/YyzHxKN/lumosity-thumb.jpg",
+      "banner": "https://i.ibb.co/qNm1RZg/lumosity-banner.jpg",
+      "downloads": 15000000,
+      "category": "Education",
+      "rating": 4.2,
+      "description": "Challenge your brain with fun cognitive training games.",
+      "features": [
+        "Daily brain workouts",
+        "Progress tracking",
+        "Variety of games"
+      ],
+      "reviews": [
+        {
+          "user": "brainy123",
+          "rating": 5,
+          "comment": "Feels like a gym for my brain!"
+        },
+        {
+          "user": "logic_lover",
+          "rating": 4,
+          "comment": "Games are fun but get repetitive."
+        },
+        {
+          "user": "memorybuff",
+          "rating": 4,
+          "comment": "Really helped my focus."
+        }
+      ]
+    },
+    {
+      "id": "app011",
+      "name": "Chess.com",
+      "developer": "Chess.com",
+      "thumbnail": "https://i.ibb.co/4JkxNFN/chesscom-thumb.jpg",
+      "banner": "https://i.ibb.co/5jZGZVz/chesscom-banner.jpg",
+      "downloads": 90000000,
+      "category": "Gaming",
+      "rating": 4.8,
+      "description": "Play chess online with players from around the world.",
+      "features": [
+        "Live chess games",
+        "Lessons from masters",
+        "Puzzles and analysis"
+      ],
+      "reviews": [
+        {
+          "user": "checkmate_king",
+          "rating": 5,
+          "comment": "Love the tactics trainer!"
+        },
+        {
+          "user": "rookie_moves",
+          "rating": 5,
+          "comment": "Great way to improve my game."
+        },
+        {
+          "user": "gm_hunter",
+          "rating": 4,
+          "comment": "Awesome but can lag during peak hours."
+        }
+      ]
+    },
+    {
+      "id": "app012",
+      "name": "Forest",
+      "developer": "SeekrTech",
+      "thumbnail": "https://i.ibb.co/8zrg0Br/forest-thumb.jpg",
+      "banner": "https://i.ibb.co/RY9BcZk/forest-banner.jpg",
+      "downloads": 2000000,
+      "category": "Productivity",
+      "rating": 4.7,
+      "description": "Stay focused by growing a tree. Earn focus time, not screen time!",
+      "features": [
+        "Gamified focus timer",
+        "Tree planting rewards",
+        "Helps reduce phone addiction"
+      ],
+      "reviews": [
+        {
+          "user": "focus_farmer",
+          "rating": 5,
+          "comment": "Love the tree concept. Keeps me off my phone."
+        },
+        {
+          "user": "zen_master",
+          "rating": 5,
+          "comment": "Beautiful and effective for focus."
+        },
+        {
+          "user": "tree_lover",
+          "rating": 4,
+          "comment": "Great, but the premium version is pricey."
+        }
+      ]
+    }
+  ]
+  
