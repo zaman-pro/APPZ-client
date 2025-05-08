@@ -9,6 +9,10 @@ const Navbar = () => {
   const location = useLocation();
   const { user } = use(AuthContext);
 
+  const handleLogout = () => {
+    console.log("logout korbo");
+  };
+
   // console.log(user);
   const links = (
     <>
@@ -57,11 +61,19 @@ const Navbar = () => {
           src="https://i.ibb.co.com/Cs13Xyvv/icons8-avatar-96.png"
           alt=""
         />
-        {!["/login", "/register"].includes(location.pathname) && (
-          <Link to="/login" className="btn btn-outline btn-secondary ml-4">
-            Login
-          </Link>
-        )}
+        {!["/login", "/register"].includes(location.pathname) &&
+          (user ? (
+            <button
+              onClick={handleLogout}
+              className="btn btn-outline btn-secondary ml-4"
+            >
+              Log Out
+            </button>
+          ) : (
+            <Link to="/login" className="btn btn-outline btn-secondary ml-4">
+              Login
+            </Link>
+          ))}
       </div>
     </div>
   );
