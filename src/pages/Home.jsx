@@ -40,13 +40,13 @@ const Home = () => {
 
   return (
     <div className="p-4 space-y-5 md:space-y-10 lg:px-28">
-      <Slider suggestedApps={suggestedApps}></Slider>
-      <AppCategory title="Trending Apps" apps={trendingApps} />
+      <Slider title="Sponsored" suggestedApps={suggestedApps}></Slider>
+      <AppCategory title="Trending" apps={trendingApps} />
 
-      <AppCategory title="Education Apps" apps={educationApps} />
-      <AppCategory title="Gaming Apps" apps={gamingApps} />
-      <AppCategory title="Productivity Apps" apps={productivityApps} />
-      <AppCategory title="Productivity Apps" apps={suggestedApps} />
+      <AppCategory title="Education" apps={educationApps} />
+      <AppCategory title="Gaming" apps={gamingApps} />
+      <AppCategory title="Productivity" apps={productivityApps} />
+      <AppCategory title="Suggested for you" apps={suggestedApps} />
     </div>
   );
 };

@@ -22,7 +22,9 @@ const AppCard = ({ app }) => {
           <StarRating rating={rating} />
         </div>
         <div className="ml-auto">
-          <p className="text-primary">{formatNumber(downloads)}</p>
+          <p className="text-sm text-accent font-medium">
+            {formatNumber(downloads)}
+          </p>
         </div>
       </div>
     </div>
