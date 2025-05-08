@@ -1,11 +1,15 @@
-import React from "react";
+import React, { use } from "react";
 import { FaBarsStaggered } from "react-icons/fa6";
 import { Link, NavLink, useLocation } from "react-router";
 
 import "../index.css";
+import { AuthContext } from "../provider/AuthProvider";
 
 const Navbar = () => {
   const location = useLocation();
+  const { user } = use(AuthContext);
+
+  // console.log(user);
   const links = (
     <>
       <li>
@@ -41,7 +45,7 @@ const Navbar = () => {
             src="https://i.ibb.co.com/Q76Bpf2B/icon-512.png"
             alt=""
           />
-          <span className="text-3xl font-bold text-primary">ZAPP</span>
+          <span className="text-3xl font-bold text-secondary">ZAPP</span>
         </Link>
       </div>
       <div className="navbar-center hidden md:flex">
