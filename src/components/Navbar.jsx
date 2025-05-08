@@ -2,20 +2,26 @@ import React from "react";
 import { FaBarsStaggered } from "react-icons/fa6";
 import { Link, NavLink } from "react-router";
 
+import "../index.css";
+
 const Navbar = () => {
   const links = (
     <>
       <li>
-        <NavLink to="/">Apps</NavLink>
+        <NavLink className="text-sm font-medium" to="/">
+          Apps
+        </NavLink>
       </li>
 
       <li>
-        <NavLink to="/profile">Profile</NavLink>
+        <NavLink className="text-sm font-medium" to="/profile">
+          Profile
+        </NavLink>
       </li>
     </>
   );
   return (
-    <div className="navbar bg-base-100 shadow-sm">
+    <div className="navbar bg-base-100 shadow-md fixed top-0 left-0 z-50 lg:px-10">
       <div className="navbar-start">
         <div className="dropdown">
           <div tabIndex={0} role="button" className="btn btn-ghost md:hidden">

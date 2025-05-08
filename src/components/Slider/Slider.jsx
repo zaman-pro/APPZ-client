@@ -8,7 +8,7 @@ import StarRating from "../StarRating";
 
 const Slider = ({ title, suggestedApps }) => {
   return (
-    <div className="">
+    <div className="pt-18">
       <h2 className="text-sm font-semibold md:mb-4 text-accent/80">{title}</h2>
 
       <Swiper

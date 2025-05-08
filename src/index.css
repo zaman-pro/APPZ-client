@@ -17,6 +17,6 @@
   font-family: "Poppins", sans-serif;
 }
 
-a.active {
-  @apply underline;
+.active {
+  @apply text-secondary;
 }
