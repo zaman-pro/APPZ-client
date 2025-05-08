@@ -6,12 +6,12 @@ import { getAuth } from "firebase/auth";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyDyXrwq5uJfWKJX78rjTWS4bcAfNeQrWIc",
-  authDomain: "b11a9-react-auth-zaman-pro.firebaseapp.com",
-  projectId: "b11a9-react-auth-zaman-pro",
-  storageBucket: "b11a9-react-auth-zaman-pro.firebasestorage.app",
-  messagingSenderId: "476308166948",
-  appId: "1:476308166948:web:543645fd120b732c0fbbb1",
+  apiKey: import.meta.env.VITE_apiKey,
+  authDomain: import.meta.env.VITE_authDomain,
+  projectId: import.meta.env.VITE_projectId,
+  storageBucket: import.meta.env.VITE_storageBucket,
+  messagingSenderId: import.meta.env.VITE_messagingSenderId,
+  appId: import.meta.env.VITE_appId,
 };
 
 // Initialize Firebase
