@@ -3,11 +3,17 @@ import MainLayout from "../layouts/MainLayout";
 import Home from "../pages/Home";
 import Loading from "../pages/Loading";
 import ErrorPage from "../pages/ErrorPage";
+import AppDetails from "../pages/AppDetails";
+import Login from "../pages/Login";
+import Register from "../pages/Register";
+import PrivateRoute from "../provider/PrivateRoute";
+import Profile from "../pages/Profile";
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <MainLayout></MainLayout>,
+    errorElement: <ErrorPage></ErrorPage>,
     children: [
       {
         path: "/",
@@ -15,25 +21,18 @@ const router = createBrowserRouter([
         loader: () => fetch("/apps.json"),
         hydrateFallbackElement: <Loading></Loading>,
       },
-    ],
-  },
-  {
-    path: "/auth",
-    element: <h1>This is Auth Main</h1>,
-    children: [
+      { path: "/app/:id", element: <AppDetails></AppDetails> },
+      { path: "/login", element: <Login></Login> },
+      { path: "/register", element: <Register></Register> },
       {
-        path: "",
-        element: <h1>This is Home Page</h1>,
+        path: "/profile",
+        element: (
+          <PrivateRoute>
+            <Profile></Profile>
+          </PrivateRoute>
+        ),
       },
     ],
-  },
-  {
-    path: "/apps",
-    element: <h1>This is Apps Main</h1>,
-  },
-  {
-    path: "/*",
-    element: <ErrorPage></ErrorPage>,
   },
 ]);
 

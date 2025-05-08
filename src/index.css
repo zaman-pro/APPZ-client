@@ -8,10 +8,15 @@
 @plugin "daisyui/theme" {
   name: "light";
   default: true;
-  --color-primary: blue;
-  --color-secondary: teal;
+  --color-primary: #202124;
+  --color-secondary: #ff5722;
+  --color-accent: #5f6368;
 }
 
 * {
   font-family: "Poppins", sans-serif;
+}
+
+a.active {
+  @apply underline;
 }

@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router";
 
 const ErrorPage = () => {
   return (
@@ -8,7 +9,9 @@ const ErrorPage = () => {
         <h2 className="text-xl font-medium md:text-4xl">
           Sorry, we couldn't find this page.
         </h2>
-        <button className="btn btn-error">Back to Homepage</button>
+        <Link to="/" className="btn btn-error">
+          Back to Homepage
+        </Link>
       </div>
     </div>
   );

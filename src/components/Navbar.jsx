@@ -1,6 +1,6 @@
 import React from "react";
 import { FaBarsStaggered } from "react-icons/fa6";
-import { NavLink } from "react-router";
+import { Link, NavLink } from "react-router";
 
 const Navbar = () => {
   const links = (
@@ -18,7 +18,7 @@ const Navbar = () => {
     <div className="navbar bg-base-100 shadow-sm">
       <div className="navbar-start">
         <div className="dropdown">
-          <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
+          <div tabIndex={0} role="button" className="btn btn-ghost md:hidden">
             <FaBarsStaggered />
           </div>
           <ul
@@ -28,18 +28,25 @@ const Navbar = () => {
             {links}
           </ul>
         </div>
-        <a className="btn btn-ghost text-xl">Zapp Store</a>
+        <Link to="/" className="flex items-center">
+          <img
+            className="w-10 mr-2 hidden md:flex"
+            src="https://i.ibb.co.com/Q76Bpf2B/icon-512.png"
+            alt=""
+          />
+          <span className="text-3xl font-bold">ZAPP</span>
+        </Link>
       </div>
-      <div className="navbar-center hidden lg:flex">
+      <div className="navbar-center hidden md:flex">
         <ul className="menu menu-horizontal px-1">{links}</ul>
       </div>
       <div className="navbar-end">
         <img
-          className="w-10"
+          className="w-10 mr-4"
           src="https://i.ibb.co.com/Cs13Xyvv/icons8-avatar-96.png"
           alt=""
         />
-        <a className="btn">NavButton</a>
+        <a className="btn">Login</a>
       </div>
     </div>
   );
