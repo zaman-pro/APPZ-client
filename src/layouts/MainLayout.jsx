@@ -11,7 +11,7 @@ const MainLayout = () => {
       </header>
 
       <main>
-        <section className="main">
+        <section className="main lg:pt-24 pt-16">
           <Outlet></Outlet>
         </section>
       </main>

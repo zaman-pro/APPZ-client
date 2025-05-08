@@ -1,10 +1,11 @@
 import React from "react";
 import { FaBarsStaggered } from "react-icons/fa6";
-import { Link, NavLink } from "react-router";
+import { Link, NavLink, useLocation } from "react-router";
 
 import "../index.css";
 
 const Navbar = () => {
+  const location = useLocation();
   const links = (
     <>
       <li>
@@ -40,7 +41,7 @@ const Navbar = () => {
             src="https://i.ibb.co.com/Q76Bpf2B/icon-512.png"
             alt=""
           />
-          <span className="text-3xl font-bold">ZAPP</span>
+          <span className="text-3xl font-bold text-primary">ZAPP</span>
         </Link>
       </div>
       <div className="navbar-center hidden md:flex">
@@ -48,11 +49,15 @@ const Navbar = () => {
       </div>
       <div className="navbar-end">
         <img
-          className="w-10 mr-4"
+          className="w-10"
           src="https://i.ibb.co.com/Cs13Xyvv/icons8-avatar-96.png"
           alt=""
         />
-        <a className="btn">Login</a>
+        {!["/login", "/register"].includes(location.pathname) && (
+          <Link to="/login" className="btn btn-outline btn-secondary ml-4">
+            Login
+          </Link>
+        )}
       </div>
     </div>
   );

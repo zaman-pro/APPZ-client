@@ -18,5 +18,5 @@
 }
 
 .active {
-  @apply text-secondary;
+  @apply text-secondary border-b-2 rounded-none;
 }

@@ -1,9 +1,70 @@
 import React from "react";
+import { FcGoogle } from "react-icons/fc";
+import { Link } from "react-router";
+
+const handleLogin = (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const email = form.email.value;
+  const password = form.password.value;
+
+  console.log(email, password);
+};
 
 const Login = () => {
   return (
-    <div>
-      <h1>This is login page</h1>
+    <div className="flex justify-center items-center min-h-screen">
+      <div className="card w-full max-w-sm shrink-0 py-5 border-2 border-secondary/30 rounded-xl">
+        <h1 className="text-3xl font-bold text-center">
+          Login to <span className=" text-secondary">ZAPP</span>
+        </h1>
+        <form onSubmit={handleLogin} className="card-body">
+          <fieldset className="fieldset">
+            {/* email */}
+            <label className="label font-semibold">Email</label>
+            <input
+              name="email"
+              type="email"
+              className="input w-full"
+              placeholder="Enter your email address"
+              required
+            />
+            {/* password */}
+            <label className="label font-semibold">Password</label>
+            <input
+              name="password"
+              type="password"
+              className="input w-full"
+              placeholder="Enter your password"
+              required
+            />
+            <div>
+              <a className="link link-hover text-secondary">Forgot password?</a>
+            </div>
+
+            {/* {error && <p className="text-secondary text-sm">{error}</p>} */}
+
+            <button
+              type="submit"
+              className="btn mt-4 bg-secondary/90 text-white"
+            >
+              Login
+            </button>
+            <p className="text-center font-bold text-primary/60">Or</p>
+            {/* Google */}
+            <button className="btn bg-white text-black border-[#e5e5e5]">
+              <FcGoogle size={20} />
+              Login with Google
+            </button>
+          </fieldset>
+          <p className="font-medium text-center text-accent">
+            Dont't Have An Account ?{" "}
+            <Link className="text-secondary" to="/register">
+              Register
+            </Link>
+          </p>
+        </form>
+      </div>
     </div>
   );
 };
