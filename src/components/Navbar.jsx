@@ -7,10 +7,17 @@ import { AuthContext } from "../provider/AuthProvider";
 
 const Navbar = () => {
   const location = useLocation();
-  const { user } = use(AuthContext);
+  const { user, logOut } = use(AuthContext);
 
   const handleLogout = () => {
     console.log("logout korbo");
+    logOut()
+      .then(() => {
+        console.log("logout successful.");
+      })
+      .catch((error) => {
+        console.log(error);
+      });
   };
 
   // console.log(user);
