@@ -1,38 +1,41 @@
 import React from "react";
 import formatNumber from "../utils/formatNumber";
 import StarRating from "./StarRating";
+import { Link } from "react-router";
 
 const AppCard = ({ app, isSlider }) => {
   const { banner, name, thumbnail, developer, rating, downloads } = app;
 
   return (
-    <div
-      className={`min-w-[250px] md:min-w-0 flex-shrink-0 p-4 rounded-lg lg:min-w-[400px] hover:bg-base-300 ${
-        isSlider ? "bg-secondary/10" : "bg-white"
-      }`}
-    >
-      <img
-        src={banner}
-        alt={name}
-        className={`w-full ${
-          isSlider ? "md:h-80" : "h-40 hidden"
-        } object-cover rounded-lg md:flex`}
-      />
-      <div className="flex items-center gap-4 md:mt-4">
-        <img className="w-16 h-16 rounded-xl" src={thumbnail} alt="" />
-        <div>
-          <h3 className="text-lg font-medium text-primary">{name}</h3>
-          <p className="text-sm text-accent">{developer}</p>
+    <Link to={`/login`}>
+      <div
+        className={`min-w-[250px] md:min-w-0 flex-shrink-0 p-4 rounded-lg lg:min-w-[400px] hover:bg-accent/10 ${
+          isSlider ? "bg-secondary/10" : "bg-white"
+        }`}
+      >
+        <img
+          src={banner}
+          alt={name}
+          className={`w-full ${
+            isSlider ? "md:h-80" : "h-40 hidden"
+          } object-cover rounded-lg md:flex`}
+        />
+        <div className="flex items-center gap-4 md:mt-4">
+          <img className="w-16 h-16 rounded-xl" src={thumbnail} alt="" />
+          <div>
+            <h3 className="text-lg font-medium text-primary">{name}</h3>
+            <p className="text-sm text-accent">{developer}</p>
 
-          <StarRating rating={rating} />
-        </div>
-        <div className="ml-auto">
-          <p className="text-sm text-secondary/90 font-bold pr-5">
-            {formatNumber(downloads)}
-          </p>
+            <StarRating rating={rating} />
+          </div>
+          <div className="ml-auto">
+            <p className="text-sm text-secondary/90 font-bold pr-5">
+              {formatNumber(downloads)}
+            </p>
+          </div>
         </div>
       </div>
-    </div>
+    </Link>
   );
 };
 

@@ -10,7 +10,6 @@ const Navbar = () => {
   const { user, logOut } = use(AuthContext);
 
   const handleLogout = () => {
-    console.log("logout korbo");
     logOut()
       .then(() => {
         console.log("logout successful.");

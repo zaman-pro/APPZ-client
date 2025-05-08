@@ -1,17 +1,28 @@
-import React from "react";
+import React, { use } from "react";
 import { FcGoogle } from "react-icons/fc";
 import { Link } from "react-router";
-
-const handleLogin = (e) => {
-  e.preventDefault();
-  const form = e.target;
-  const email = form.email.value;
-  const password = form.password.value;
-
-  console.log(email, password);
-};
+import { AuthContext } from "../provider/AuthProvider";
 
 const Login = () => {
+  const { logIn } = use(AuthContext);
+  const handleLogin = (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const email = form.email.value;
+    const password = form.password.value;
+
+    // console.log(email, password);
+    logIn(email, password)
+      .then((result) => {
+        const user = result.user;
+        console.log(user);
+      })
+      .catch((error) => {
+        const errorCode = error.code;
+        const errorMessage = error.message;
+        console.log(errorCode, errorMessage);
+      });
+  };
   return (
     <div className="flex justify-center items-center min-h-screen">
       <div className="card w-full max-w-sm shrink-0 py-5 border-2 border-secondary/30 rounded-xl">
