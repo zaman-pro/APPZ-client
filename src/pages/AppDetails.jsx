@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { useLoaderData, useParams } from "react-router";
 
+import { IoMdShare, IoMdStar } from "react-icons/io";
+import formatNumber from "../utils/formatNumber";
+
 const AppDetails = () => {
   const appsData = useLoaderData();
   const { id } = useParams();
@@ -13,67 +16,78 @@ const AppDetails = () => {
     setApp(appDetails);
   }, [id, appsData]);
   return (
-    <div className="md:flex-row items-center justify-between max-w-6xl mx-auto bg-white p-6 rounded-lg shadow border">
+    <div className="max-w-6xl mx-auto bg-white md:px-12 2xl:px-72 shadow min-w-screen min-h-screen px-6 mt-2">
       {/* banner */}
       <div className="md:hidden">
-        <img src={app.banner} alt="" />
+        <img
+          className="w-full h-40 object-cover rounded-lg md:flex"
+          src={app.banner}
+          alt=""
+        />
       </div>
 
-      <div className="flex gap-5 md:items-center md:flex-row-reverse md:justify-between border border-pink-400">
-        {/* app icon */}
+      <div className="md:flex gap-5 md:flex-row-reverse md:justify-between md:items-center mt-4">
+        {/* app icon md & lg */}
         <img
           src={app.thumbnail}
           alt={app.name}
-          className="w-16 h-16 md:w-44 md:h-44 rounded-3xl shadow-md hidden md:block"
+          className="w-16 h-16 lg:w-61 md:w-44 lg:h-61 md:h-44 rounded-xl shadow-md hidden md:block"
         />
 
         {/* app details */}
-        <div className="flex flex-col gap-4 border border-blue-500">
+        <div className="flex flex-col">
           {/* app details */}
-          <div className=" flex  gap-4 border border-red-500">
+          <div className=" flex gap-6">
             {/* app icon */}
             <img
               src={app.thumbnail}
               alt={app.name}
-              className="w-16 h-16 lg:w-44 lg:h-44 rounded-3xl shadow-md md:hidden"
+              className="w-18 h-18 rounded-xl shadow-md md:hidden"
             />
-            <div>
-              <h1 className="text-3xl font-semibold">{app.name}</h1>
-              <p className="text-green-700 font-medium">{app.developer}</p>
-              <p className="text-gray-500 text-sm">{app.purchases}</p>
+            <div className="">
+              <h1 className="text-primary text-2xl md:text-4xl lg:text-6xl font-medium">
+                {app.name}
+              </h1>
+              <p className="text-secondary/90 text-sm font-medium md:mt-8">
+                {app.developer}
+              </p>
+              <p className="text-accent text-xs">In-app purchases</p>
             </div>
           </div>
-          <div className="flex gap-6 mt-2 text-sm text-gray-700">
-            <div>
-              <p className="font-semibold">{app.rating}★</p>
-              <p className="text-xs text-gray-500">
+          {/* app rating and dls */}
+          <div className="flex gap-6 py-3 mt-4 mb-6 text-sm text-gray-700 md:justify-start justify-center">
+            <div className="flex flex-col items-center gap-1">
+              <p className="text-primary font-medium flex items-center">
+                {app.rating}
+                <IoMdStar />
+              </p>
+              <p className="text-accent text-xs">
                 {app.reviews?.length || 0} <span>reviews</span>
               </p>
             </div>
-            {/* <div className="divider divider-horizontal"></div> */}
-            <div>
-              <p className="font-semibold">{app.downloads}+</p>
-              <p className="text-xs text-gray-500">Downloads</p>
+            <div className="divider divider-horizontal m-0"></div>
+            <div className="flex flex-col items-center gap-1">
+              <p className="text-primary font-medium">
+                {formatNumber(app.downloads)}+
+              </p>
+              <p className="text-accent text-xs">Downloads</p>
             </div>
-            {/* <div className="divider divider-horizontal"></div> */}
-            <div>
-              <p className="font-semibold">{app.ageRating}</p>
-              <p className="text-xs text-gray-500">Rated for</p>
+            <div className="divider divider-horizontal m-0"></div>
+            <div className="flex flex-col items-center gap-1">
+              <p className="text-primary font-medium">{app.category}</p>
+              <p className="text-accent text-xs flex items-center gap-1">
+                Category
+              </p>
             </div>
           </div>
-
-          <div className="mt-6 md:mt-0 flex flex-col items-center gap-3 border border-amber-500">
-            <div className="space-x-5">
-              <button className="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-md font-medium">
-                Install on more devices
-              </button>
-              <button className="text-green-600 hover:underline text-sm">
-                Share
-              </button>
-            </div>
-            <p className="text-xs text-gray-500 mt-1">
-              This app is available for your device
-            </p>
+          {/* install / uninstall button */}
+          <div className="flex flex-col md:flex-row items-center gap-4 md:gap-2">
+            <button className="bg-secondary hover:bg-[#e34216] text-white px-6 py-2 font-medium w-full rounded-full md:rounded-lg lg:w-1/2">
+              Install
+            </button>
+            <button className="text-secondary/90 hover:underline text-sm md:p-3 flex gap-1 items-center">
+              <IoMdShare size={24} /> <span className="md:hidden">Share</span>
+            </button>
           </div>
         </div>
       </div>
