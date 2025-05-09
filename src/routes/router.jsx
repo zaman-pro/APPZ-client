@@ -21,7 +21,12 @@ const router = createBrowserRouter([
         loader: () => fetch("/apps.json"),
         hydrateFallbackElement: <Loading></Loading>,
       },
-      { path: "/app/:id", element: <AppDetails></AppDetails> },
+      {
+        path: "/app/details/:id",
+        element: <AppDetails></AppDetails>,
+        loader: () => fetch("/apps.json"),
+        hydrateFallbackElement: <Loading></Loading>,
+      },
       { path: "/login", element: <Login></Login> },
       { path: "/register", element: <Register></Register> },
       {

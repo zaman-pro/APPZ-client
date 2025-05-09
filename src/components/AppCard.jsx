@@ -4,10 +4,10 @@ import StarRating from "./StarRating";
 import { Link } from "react-router";
 
 const AppCard = ({ app, isSlider }) => {
-  const { banner, name, thumbnail, developer, rating, downloads } = app;
+  const { id, banner, name, thumbnail, developer, rating, downloads } = app;
 
   return (
-    <Link to={`/login`}>
+    <Link to={`/app/details/${id}`}>
       <div
         className={`min-w-[250px] md:min-w-0 flex-shrink-0 p-4 rounded-lg lg:min-w-[400px] hover:bg-accent/10 ${
           isSlider ? "bg-secondary/10" : "bg-white"
@@ -17,7 +17,7 @@ const AppCard = ({ app, isSlider }) => {
           src={banner}
           alt={name}
           className={`w-full ${
-            isSlider ? "md:h-80" : "h-40 hidden"
+            isSlider ? "md:h-70" : "h-40 hidden"
           } object-cover rounded-lg md:flex`}
         />
         <div className="flex items-center gap-4 md:mt-4">

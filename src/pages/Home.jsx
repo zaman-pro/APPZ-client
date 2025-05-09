@@ -42,10 +42,9 @@ const Home = () => {
     <div className="p-4 space-y-5 md:space-y-10 lg:px-28">
       <Slider title="Sponsored" suggestedApps={suggestedApps}></Slider>
       <AppCategory title="Trending" apps={trendingApps} />
-
+      <AppCategory title="Productivity" apps={productivityApps} />
       <AppCategory title="Education" apps={educationApps} />
       <AppCategory title="Gaming" apps={gamingApps} />
-      <AppCategory title="Productivity" apps={productivityApps} />
       <AppCategory title="Suggested for you" apps={suggestedApps} />
     </div>
   );
