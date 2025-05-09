@@ -12,7 +12,7 @@ const Slider = ({ title, suggestedApps }) => {
       <h2 className="text-sm font-semibold md:mb-4 text-accent/80">{title}</h2>
 
       <Swiper
-        spaceBetween={30}
+        spaceBetween={10}
         breakpoints={{
           0: {
             slidesPerView: 1,
@@ -21,11 +21,14 @@ const Slider = ({ title, suggestedApps }) => {
             slidesPerView: 2,
           },
           1024: {
+            slidesPerView: 2,
+          },
+          1536: {
             slidesPerView: 3,
           },
         }}
         autoplay={{
-          delay: 3000,
+          delay: 10000,
           disableOnInteraction: false,
         }}
         loop={true}
