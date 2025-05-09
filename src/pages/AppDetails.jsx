@@ -8,6 +8,11 @@ const AppDetails = () => {
   const appsData = useLoaderData();
   const { id } = useParams();
   const [app, setApp] = useState({});
+  const [isInstalled, setIsInstalled] = useState(false);
+
+  const handleInstall = () => {
+    setIsInstalled(!isInstalled);
+  };
 
   // console.log(appsData, id, app);
 
@@ -16,7 +21,7 @@ const AppDetails = () => {
     setApp(appDetails);
   }, [id, appsData]);
   return (
-    <div className="max-w-6xl mx-auto bg-white md:px-12 2xl:px-72 shadow min-w-screen min-h-screen px-6 mt-2">
+    <div className="max-w-6xl mx-auto bg-white md:px-12 2xl:px-72 shadow min-w-screen min-h-screen px-3 mt-2">
       {/* banner */}
       <div className="md:hidden">
         <img
@@ -81,9 +86,12 @@ const AppDetails = () => {
             </div>
           </div>
           {/* install / uninstall button */}
-          <div className="flex flex-col md:flex-row items-center gap-4 md:gap-2">
-            <button className="bg-secondary hover:bg-[#e34216] text-white px-6 py-2 font-medium w-full rounded-full md:rounded-lg lg:w-1/2">
-              Install
+          <div className="flex flex-col md:flex-row items-center gap-4 md:gap-2 md:max-w-xs">
+            <button
+              onClick={handleInstall}
+              className="bg-secondary hover:bg-[#e34216] text-white px-6 py-2 font-medium w-full rounded-full md:rounded-lg"
+            >
+              {isInstalled ? "Uninstall" : "Install"}
             </button>
             <button className="text-secondary/90 hover:underline text-sm md:p-3 flex gap-1 items-center">
               <IoMdShare size={24} /> <span className="md:hidden">Share</span>
