@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useLoaderData, useParams } from "react-router";
 
-import { IoMdShare, IoMdStar } from "react-icons/io";
+import { IoMdBookmark, IoMdShare, IoMdStar } from "react-icons/io";
 import formatNumber from "../utils/formatNumber";
 
 const AppDetails = () => {
@@ -66,8 +66,8 @@ const AppDetails = () => {
                 {app.rating}
                 <IoMdStar />
               </p>
-              <p className="text-accent text-xs">
-                {app.reviews?.length || 0} <span>reviews</span>
+              <p className="text-accent text-xs flex flex-col items-center">
+                ({app.reviews?.length || 0})
               </p>
             </div>
             <div className="divider divider-horizontal m-0"></div>
@@ -93,9 +93,16 @@ const AppDetails = () => {
             >
               {isInstalled ? "Uninstall" : "Install"}
             </button>
-            <button className="text-secondary/90 hover:underline text-sm md:p-3 flex gap-1 items-center">
-              <IoMdShare size={24} /> <span className="md:hidden">Share</span>
-            </button>
+            {isInstalled ? (
+              <button className="text-secondary/90 hover:underline text-sm md:p-3 flex gap-1 items-center">
+                <IoMdShare size={24} /> <span className="md:hidden">Share</span>
+              </button>
+            ) : (
+              <button className="text-secondary/90 hover:underline text-sm md:p-3 flex gap-1 items-center">
+                <IoMdBookmark size={24} />{" "}
+                <span className="md:hidden">Wishlist</span>
+              </button>
+            )}
           </div>
         </div>
       </div>
