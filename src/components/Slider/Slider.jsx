@@ -9,7 +9,9 @@ import AppCard from "../AppCard";
 const Slider = ({ title, suggestedApps }) => {
   return (
     <div className="">
-      <h2 className="text-sm font-semibold md:mb-4 text-accent/80">{title}</h2>
+      <h2 className="text-sm font-semibold mb-2 md:mb-4 text-accent/80">
+        {title}
+      </h2>
 
       <Swiper
         spaceBetween={10}

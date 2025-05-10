@@ -8,7 +8,7 @@ const getCategoryApps = (data, categoryName) => {
   return data.filter((app) => app.category === categoryName).slice(0, 16);
 };
 
-const getTrendingApps = (data) => {
+const getSuggestedApps = (data) => {
   return [...data]
     .sort((a, b) => {
       if (b.downloads === a.downloads) {
@@ -18,7 +18,7 @@ const getTrendingApps = (data) => {
     })
     .slice(0, 4);
 };
-const getSuggestedApps = (data) => {
+const getTrendingApps = (data) => {
   return [...data]
     .sort((a, b) => {
       if (b.rating === a.rating) {

@@ -21,7 +21,7 @@ const AppDetails = () => {
     setApp(appDetails);
   }, [id, appsData]);
   return (
-    <div className="max-w-6xl mx-auto bg-white md:px-12 2xl:px-72 shadow min-w-screen min-h-screen px-3 mt-2">
+    <div className="max-w-6xl mx-auto bg-white md:px-12 2xl:px-72 shadow min-w-screen px-3 mt-2">
       {/* banner */}
       <div className="md:hidden">
         <img

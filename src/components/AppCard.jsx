@@ -29,7 +29,7 @@ const AppCard = ({ app, isSlider }) => {
             <StarRating rating={rating} />
           </div>
           <div className="ml-auto">
-            <p className="text-sm text-secondary/90 font-bold pr-5">
+            <p className="text-sm text-accent/80 font-semibold pr-5">
               {formatNumber(downloads)}
             </p>
           </div>
