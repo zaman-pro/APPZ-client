@@ -8,7 +8,7 @@ const Login = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  console.log(location);
+  // console.log(location);
 
   const handleLogin = (e) => {
     e.preventDefault();
@@ -77,7 +77,11 @@ const Login = () => {
           </fieldset>
           <p className="font-medium text-center text-accent">
             Dont't Have An Account ?{" "}
-            <Link className="text-secondary" to="/register">
+            <Link
+              state={location.state}
+              to="/register"
+              className="text-secondary"
+            >
               Register
             </Link>
           </p>
