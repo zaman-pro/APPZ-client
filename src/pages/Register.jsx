@@ -2,11 +2,13 @@ import React, { use } from "react";
 import { FcGoogle } from "react-icons/fc";
 import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../provider/AuthProvider";
+import useTitle from "../utils/useTitle";
 
 const Register = () => {
   const { createUser, setUser } = use(AuthContext);
   const location = useLocation();
   const navigate = useNavigate();
+  useTitle("Register - My App");
 
   console.log(location);
 

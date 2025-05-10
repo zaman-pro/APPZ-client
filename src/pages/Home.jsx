@@ -3,6 +3,7 @@ import { useLoaderData } from "react-router";
 import AppCategory from "../components/AppCategory";
 import Slider from "../components/Slider/Slider";
 import "../components/Slider/slider.css";
+import useTitle from "../utils/useTitle";
 
 const getCategoryApps = (data, categoryName) => {
   return data.filter((app) => app.category === categoryName).slice(0, 16);
@@ -31,6 +32,7 @@ const getTrendingApps = (data) => {
 
 const Home = () => {
   const appsData = useLoaderData();
+  useTitle("Home - APPZ");
 
   const trendingApps = getTrendingApps(appsData);
   const educationApps = getCategoryApps(appsData, "Education");

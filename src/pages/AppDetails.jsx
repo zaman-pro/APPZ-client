@@ -3,12 +3,14 @@ import { useLoaderData, useParams } from "react-router";
 
 import { IoMdBookmark, IoMdShare, IoMdStar } from "react-icons/io";
 import formatNumber from "../utils/formatNumber";
+import useTitle from "../utils/useTitle";
 
 const AppDetails = () => {
   const appsData = useLoaderData();
   const { id } = useParams();
   const [app, setApp] = useState({});
   const [isInstalled, setIsInstalled] = useState(false);
+  useTitle(`${app.name} - APPZ`);
 
   const handleInstall = () => {
     setIsInstalled(!isInstalled);
