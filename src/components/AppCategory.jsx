@@ -6,7 +6,7 @@ const AppCategory = ({ title, apps }) => {
     <div className="mb-10">
       <h2 className="text-2xl font-semibold md:mb-4 text-primary">{title}</h2>
 
-      <div className="flex flex-col md:flex-row lg:justify-between md:gap-5 overflow-x-auto">
+      <div className="flex flex-col md:flex-row lg:justify-between overflow-x-auto">
         {apps.map((app) => (
           <AppCard key={app.id} app={app}></AppCard>
         ))}

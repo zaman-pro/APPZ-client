@@ -9,15 +9,15 @@ const AppCard = ({ app, isSlider }) => {
   return (
     <Link to={`/app/details/${id}`}>
       <div
-        className={`min-w-[250px] md:min-w-0 flex-shrink-0 p-4 rounded-lg lg:min-w-[400px] hover:bg-accent/10 ${
-          isSlider ? "bg-secondary/10" : "bg-white"
+        className={`min-w-[250px] md:min-w-0 flex-shrink-0 p-2 md:p-4 rounded-lg lg:min-w-[400px] hover:bg-accent/10 ${
+          isSlider ? "bg-secondary/10" : "bg-white md:min-w-[400px]"
         }`}
       >
         <img
           src={banner}
           alt={name}
           className={`w-full ${
-            isSlider ? "md:h-70" : "h-40 hidden"
+            isSlider ? "md:h-70 mb-2" : "h-40 hidden"
           } object-cover rounded-lg md:flex`}
         />
         <div className="flex items-center gap-4 md:mt-4">
