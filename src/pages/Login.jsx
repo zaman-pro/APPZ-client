@@ -27,7 +27,7 @@ const Login = () => {
     <div className="flex justify-center items-center min-h-screen p-2">
       <div className="card w-full max-w-sm shrink-0 py-5 border-2 border-secondary/30 rounded-xl">
         <h1 className="text-3xl font-bold text-center">
-          Login to <span className=" text-secondary">ZAPP</span>
+          Login to <span className=" text-secondary italic">APPZ</span>
         </h1>
         <form onSubmit={handleLogin} className="card-body">
           <fieldset className="fieldset">

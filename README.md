@@ -1,10 +1,10 @@
-# ZAPP Store
+# APPZ Store
 
 A React-based App Store platform where users can discover, install, and review apps from multiple categories. Built for seamless user experience with Firebase authentication and a responsive design.
 
 ## Live Website
 
-[Visit ZAPP Store](https://b11a9-react-authentication-zaman-pro.netlify.app/)
+[Visit APPZ Store](https://b11a9-react-authentication-zaman-pro.netlify.app/)
 
 ---
 

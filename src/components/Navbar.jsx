@@ -55,7 +55,7 @@ const Navbar = () => {
             src="https://i.ibb.co.com/Q76Bpf2B/icon-512.png"
             alt=""
           />
-          <span className="text-3xl font-bold text-secondary">ZAPP</span>
+          <span className="text-3xl italic font-bold text-secondary">APPZ</span>
         </Link>
       </div>
       <div className="navbar-center hidden md:flex">
