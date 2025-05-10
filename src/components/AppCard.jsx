@@ -21,7 +21,11 @@ const AppCard = ({ app, isSlider }) => {
           } object-cover rounded-lg md:flex`}
         />
         <div className="flex items-center gap-4 md:mt-4">
-          <img className="w-16 h-16 rounded-xl" src={thumbnail} alt="" />
+          <img
+            className="w-16 h-16 rounded-xl md:shadow-lg/20"
+            src={thumbnail}
+            alt=""
+          />
           <div>
             <h3 className="text-lg font-medium text-primary">{name}</h3>
             <p className="text-sm text-accent">{developer}</p>
