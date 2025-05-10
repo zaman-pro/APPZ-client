@@ -21,7 +21,7 @@ const AppDetails = () => {
     setApp(appDetails);
   }, [id, appsData]);
   return (
-    <div className="max-w-6xl mx-auto bg-white md:px-12 2xl:px-72 shadow min-w-screen px-3 mt-2">
+    <div className="max-w-6xl mx-auto bg-white md:px-12 2xl:px-72 min-w-screen px-3 mt-2">
       {/* banner */}
       <div className="md:hidden">
         <img
@@ -36,7 +36,7 @@ const AppDetails = () => {
         <img
           src={app.thumbnail}
           alt={app.name}
-          className="w-16 h-16 lg:w-61 md:w-44 lg:h-61 md:h-44 rounded-xl shadow-md hidden md:block"
+          className="w-16 h-16 lg:w-61 md:w-44 lg:h-61 md:h-44 rounded-xl shadow-lg/20 hidden md:block"
         />
 
         {/* app details */}
@@ -47,7 +47,7 @@ const AppDetails = () => {
             <img
               src={app.thumbnail}
               alt={app.name}
-              className="w-18 h-18 rounded-xl shadow-md md:hidden"
+              className="w-18 h-18 rounded-xl shadow-lg/20 md:hidden"
             />
             <div className="">
               <h1 className="text-primary text-2xl md:text-4xl lg:text-6xl font-medium">
