@@ -8,6 +8,7 @@ import Login from "../pages/Login";
 import Register from "../pages/Register";
 import PrivateRoute from "../provider/PrivateRoute";
 import Profile from "../pages/Profile";
+import EditProfile from "../pages/EditProfile";
 
 const router = createBrowserRouter([
   {
@@ -38,6 +39,14 @@ const router = createBrowserRouter([
         element: (
           <PrivateRoute>
             <Profile></Profile>
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "/edit/profile",
+        element: (
+          <PrivateRoute>
+            <EditProfile></EditProfile>
           </PrivateRoute>
         ),
       },

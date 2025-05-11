@@ -1,16 +1,22 @@
-import React, { use } from "react";
+import React, { use, useEffect } from "react";
 import { FcGoogle } from "react-icons/fc";
 import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../provider/AuthProvider";
 import useTitle from "../utils/useTitle";
 
 const Login = () => {
-  const { logIn } = use(AuthContext);
+  const { user, logIn } = use(AuthContext);
   const location = useLocation();
   const navigate = useNavigate();
   useTitle("Login - APPZ");
 
   // console.log(location);
+
+  useEffect(() => {
+    if (user) {
+      navigate(`${location.state ? location.state : "/profile"}`);
+    }
+  }, [user, navigate, location.state]);
 
   const handleLogin = (e) => {
     e.preventDefault();

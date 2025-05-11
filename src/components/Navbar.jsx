@@ -9,6 +9,8 @@ const Navbar = () => {
   const location = useLocation();
   const { user, logOut } = use(AuthContext);
 
+  // console.log(user.photoUrl);
+
   const handleLogout = () => {
     logOut()
       .then(() => {
@@ -29,9 +31,11 @@ const Navbar = () => {
       </li>
 
       <li>
-        <NavLink className="text-sm font-medium" to="/profile">
-          Profile
-        </NavLink>
+        {user && (
+          <NavLink className="text-sm font-medium" to="/profile">
+            Profile
+          </NavLink>
+        )}
       </li>
     </>
   );
@@ -62,11 +66,13 @@ const Navbar = () => {
         <ul className="menu menu-horizontal px-1">{links}</ul>
       </div>
       <div className="navbar-end">
-        <img
-          className="w-10"
-          src="https://i.ibb.co.com/Cs13Xyvv/icons8-avatar-96.png"
-          alt=""
-        />
+        <div className="lg:tooltip lg:tooltip-bottom" data-tip={user?.email}>
+          <img
+            className="w-10"
+            src="https://i.ibb.co.com/Cs13Xyvv/icons8-avatar-96.png"
+            alt=""
+          />
+        </div>
         {!["/login", "/register"].includes(location.pathname) &&
           (user ? (
             <button

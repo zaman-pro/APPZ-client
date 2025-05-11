@@ -22,7 +22,7 @@ const AppCard = ({ app, isSlider }) => {
         />
         <div className="flex items-center gap-4 md:mt-4">
           <img
-            className="w-16 h-16 rounded-xl md:shadow-lg/20"
+            className="w-16 h-16 rounded-xl shadow-md md:shadow-lg/20"
             src={thumbnail}
             alt=""
           />
