@@ -9,6 +9,7 @@ import Register from "../pages/Register";
 import PrivateRoute from "../provider/PrivateRoute";
 import Profile from "../pages/Profile";
 import EditProfile from "../pages/EditProfile";
+import ForgotPassword from "../components/ForgotPassword";
 
 const router = createBrowserRouter([
   {
@@ -49,6 +50,10 @@ const router = createBrowserRouter([
             <EditProfile></EditProfile>
           </PrivateRoute>
         ),
+      },
+      {
+        path: "/forgot-password",
+        element: <ForgotPassword></ForgotPassword>,
       },
     ],
   },

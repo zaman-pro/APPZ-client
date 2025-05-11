@@ -1,7 +1,7 @@
 import React, { use } from "react";
 import { AuthContext } from "../provider/AuthProvider";
 import toast from "react-hot-toast";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 const EditProfile = () => {
   const { user, setUser, updateUser } = use(AuthContext);
@@ -54,6 +54,16 @@ const EditProfile = () => {
               placeholder="New photo url"
               required
             />
+
+            <div>
+              <Link
+                to="/forgot-password"
+                state={location.state}
+                className="link link-hover text-secondary"
+              >
+                Forgot password?
+              </Link>
+            </div>
 
             <button
               type="submit"

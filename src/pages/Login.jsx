@@ -83,7 +83,13 @@ const Login = () => {
               </button>
             </div>
             <div>
-              <a className="link link-hover text-secondary">Forgot password?</a>
+              <Link
+                to="/forgot-password"
+                state={location.state}
+                className="link link-hover text-secondary"
+              >
+                Forgot password?
+              </Link>
             </div>
 
             <button
