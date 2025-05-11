@@ -65,15 +65,21 @@ const Navbar = () => {
       </div>
       <div className="navbar-end">
         <div
-          className="lg:tooltip lg:tooltip-bottom"
-          data-tip={user?.displayName}
+          className="lg:tooltip lg:tooltip-bottom bg-white"
+          data-tip={user?.displayName || "Guest"}
         >
-          <img
-            className="md:w-12 w-10"
-            src="https://i.ibb.co.com/Cs13Xyvv/icons8-avatar-96.png"
-            alt=""
-          />
+          <div className="w-10 h-10 md:w-12 md:h-12 rounded-full overflow-hidden">
+            <img
+              src={
+                user?.photoURL ||
+                "https://i.ibb.co.com/Cs13Xyvv/icons8-avatar-96.png"
+              }
+              className="w-full h-full object-cover"
+              alt="User Avatar"
+            />
+          </div>
         </div>
+
         {!["/login", "/register"].includes(location.pathname) &&
           (user ? (
             <button

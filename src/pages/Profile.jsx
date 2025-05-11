@@ -12,19 +12,26 @@ const Profile = () => {
       <div className="card w-full max-w-sm shrink-0 py-5 border-2 border-secondary/30 rounded-xl gap-5">
         <div className="text-center text-2xl font-bold">
           <h2 className="text-primary">Welcome</h2>
-          <h1 className="md:text-3xl text-secondary italic">
-            {user?.displayName}
+          <h1 className="text-xl md:text-3xl text-secondary italic text-center">
+            {user?.displayName || "Guest User"}
           </h1>
         </div>
 
         <div className="avatar flex justify-center">
-          <div className="lg:w-32 w-24 rounded-full">
-            <img src="https://img.daisyui.com/images/profile/demo/yellingcat@192.webp" />
+          <div className="w-24 lg:w-40 rounded-full overflow-hidden">
+            <img
+              src={
+                user?.photoURL ||
+                "https://img.daisyui.com/images/profile/demo/yellingcat@192.webp"
+              }
+              alt="User Avatar"
+              className="w-full h-full object-cover"
+            />
           </div>
         </div>
 
-        <p className="text-accent text-center md:text-2xl font-medium">
-          {user?.email}
+        <p className="text-sm md:text-2xl text-accent text-center font-medium">
+          {user?.email || "No email available"}
         </p>
 
         <Link to="/edit/profile" className="flex justify-center items-center">

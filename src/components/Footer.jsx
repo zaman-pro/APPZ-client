@@ -18,28 +18,26 @@ const Footer = () => {
             Essential Links
           </h6>
           <div className="mt-2 space-y-1">
-            <NavLink to="/" className="block text-primary/80 text-lg">
+            <NavLink to="/" className="block text-lg text-primary/80">
               Home
             </NavLink>
-            {user && (
+            {user ? (
               <>
                 <NavLink
                   to="/profile"
-                  className="block text-primary/80 text-lg"
+                  className="block text-lg text-primary/80"
                 >
                   Profile
                 </NavLink>
                 <NavLink
                   to="/edit/profile"
-                  className="block text-primary/80 text-lg"
+                  className="block text-lg text-primary/80"
                 >
                   Edit Profile
                 </NavLink>
               </>
-            )}
-
-            {!user && (
-              <NavLink to="/login" className="block text-primary/80 text-lg">
+            ) : (
+              <NavLink to="/login" className="block text-lg text-primary/80">
                 Login
               </NavLink>
             )}
@@ -51,15 +49,15 @@ const Footer = () => {
             Legal & Resources
           </h6>
           <div className="mt-2 space-y-1 footerLink">
-            <NavLink to="/terms" className="block text-primary/80 text-lg">
+            <NavLink to="/terms" className="block text-lg text-primary/80">
               Terms of Service
             </NavLink>
-            <NavLink to="/privacy" className="block text-primary/80 text-lg">
+            <NavLink to="/privacy" className="block text-lg text-primary/80">
               Privacy Policy
             </NavLink>
             <NavLink
               to="/developer-resources"
-              className="block text-primary/80 text-lg"
+              className="block text-lg text-primary/80"
             >
               Developer Resources
             </NavLink>
@@ -67,9 +65,9 @@ const Footer = () => {
         </div>
       </footer>
 
-      <div className="border border-primary/50 mx-4 md:mx-20"></div>
+      <div className="border-t border-primary/50 mx-4 md:mx-20"></div>
 
-      <footer className="items-center py-4 md:py-8 md:px-20">
+      <footer className="py-4 md:py-8 md:px-20">
         <div className="flex flex-col md:flex-row justify-between items-center gap-5 text-center text-accent">
           <p className="text-xs">
             © {new Date().getFullYear()} - zaman-pro. All rights reserved.
@@ -79,7 +77,7 @@ const Footer = () => {
               href="https://facebook.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-accent hover:text-secondary transition"
+              className="hover:text-secondary transition"
             >
               <FaFacebook size={24} />
             </a>
@@ -87,7 +85,7 @@ const Footer = () => {
               href="https://linkedin.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-accent hover:text-secondary transition"
+              className="hover:text-secondary transition"
             >
               <FaLinkedin size={24} />
             </a>
@@ -95,7 +93,7 @@ const Footer = () => {
               href="https://github.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-accent hover:text-secondary transition"
+              className="hover:text-secondary transition"
             >
               <FaGithub size={24} />
             </a>
