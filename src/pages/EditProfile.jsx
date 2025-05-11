@@ -1,7 +1,34 @@
-import React from "react";
+import React, { use } from "react";
+import { AuthContext } from "../provider/AuthProvider";
+import toast from "react-hot-toast";
+import { useNavigate } from "react-router";
 
 const EditProfile = () => {
-  const handleUpdateProfile = () => {};
+  const { user, setUser, updateUser } = use(AuthContext);
+  const navigate = useNavigate();
+
+  const handleUpdateProfile = (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const name = form.name.value;
+    const photo = form.photo.value;
+
+    updateUser({ displayName: name, photoURL: photo })
+      .then(() => {
+        setUser({ ...user, displayName: name, photoURL: photo });
+        toast.success("Update successful!");
+
+        navigate("/profile");
+      })
+      .catch((error) => {
+        console.log(error);
+        setUser(user);
+        toast.error("Please try again.");
+      });
+
+    console.log(name, photo);
+  };
+
   return (
     <div className="flex justify-center items-center min-h-screen p-2">
       <div className="card w-full max-w-sm shrink-0 py-5 border-2 border-secondary/30 rounded-xl">
