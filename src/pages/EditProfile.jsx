@@ -2,10 +2,13 @@ import React, { use } from "react";
 import { AuthContext } from "../provider/AuthProvider";
 import toast from "react-hot-toast";
 import { Link, useNavigate } from "react-router";
+import useTitle from "../utils/useTitle";
 
 const EditProfile = () => {
   const { user, setUser, updateUser } = use(AuthContext);
   const navigate = useNavigate();
+
+  useTitle("Edit Profile - APPZ");
 
   const handleUpdateProfile = (e) => {
     e.preventDefault();

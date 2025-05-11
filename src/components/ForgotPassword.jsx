@@ -3,11 +3,14 @@ import React, { useState, useContext } from "react";
 import { AuthContext } from "../provider/AuthProvider";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router";
+import useTitle from "../utils/useTitle";
 
 const ForgotPassword = () => {
   const { resetPassword } = useContext(AuthContext);
   const [email, setEmail] = useState("");
   const navigate = useNavigate();
+
+  useTitle("Reset Passoword - APPZ");
 
   const handleSubmit = (e) => {
     e.preventDefault();
