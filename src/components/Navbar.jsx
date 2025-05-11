@@ -27,14 +27,14 @@ const Navbar = () => {
   const links = (
     <>
       <li>
-        <NavLink className="text-sm font-medium" to="/">
+        <NavLink className="text-lg font-medium" to="/">
           Apps
         </NavLink>
       </li>
 
       <li>
         {user && (
-          <NavLink className="text-sm font-medium" to="/profile">
+          <NavLink className="text-lg font-medium" to="/profile">
             Profile
           </NavLink>
         )}
@@ -45,7 +45,7 @@ const Navbar = () => {
     <div className="navbar bg-base-100 shadow-md fixed top-0 left-0 z-50 lg:px-10">
       <div className="navbar-start">
         <div className="dropdown">
-          <div tabIndex={0} role="button" className="btn btn-ghost md:hidden">
+          <div tabIndex={0} role="button" className="md:hidden pl-0 p-3">
             <FaBarsStaggered />
           </div>
           <ul
@@ -73,7 +73,7 @@ const Navbar = () => {
           data-tip={user?.displayName}
         >
           <img
-            className="w-10"
+            className="md:w-12 w-10"
             src="https://i.ibb.co.com/Cs13Xyvv/icons8-avatar-96.png"
             alt=""
           />
@@ -82,12 +82,15 @@ const Navbar = () => {
           (user ? (
             <button
               onClick={handleLogout}
-              className="btn btn-outline btn-secondary ml-4"
+              className="btn btn-outline btn-secondary ml-1 md:ml-3"
             >
               Log Out
             </button>
           ) : (
-            <Link to="/login" className="btn btn-outline btn-secondary ml-4">
+            <Link
+              to="/login"
+              className="btn btn-outline btn-secondary ml-1 md:ml-3"
+            >
               Login
             </Link>
           ))}

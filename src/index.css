@@ -20,3 +20,6 @@
 .active {
   @apply text-secondary border-b-2 rounded-none;
 }
+.footerLink a {
+  @apply hover:text-secondary hover:underline;
+}
