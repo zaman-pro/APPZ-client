@@ -14,8 +14,6 @@ const Login = () => {
 
   const [ShowPassword, setShowPassword] = useState(false);
 
-  // console.log(location);
-
   useEffect(() => {
     if (user) {
       navigate(`${location.state ? location.state : "/profile"}`);
@@ -57,7 +55,6 @@ const Login = () => {
         </h1>
         <form onSubmit={handleLogin} className="card-body">
           <fieldset className="fieldset">
-            {/* email */}
             <label className="label font-semibold">Email</label>
             <input
               name="email"
@@ -66,7 +63,6 @@ const Login = () => {
               placeholder="Enter your email address"
               required
             />
-            {/* password */}
             <label className="label font-semibold">Password</label>
             <div className="relative z-50">
               <input
@@ -90,8 +86,6 @@ const Login = () => {
               <a className="link link-hover text-secondary">Forgot password?</a>
             </div>
 
-            {/* {error && <p className="text-secondary text-sm">{error}</p>} */}
-
             <button
               type="submit"
               className="btn mt-4 bg-secondary/90 text-white"
@@ -99,7 +93,6 @@ const Login = () => {
               Login
             </button>
             <p className="text-center font-bold text-primary/60">Or</p>
-            {/* Google */}
             <button
               type="button"
               onClick={handleGoogleLogIn}

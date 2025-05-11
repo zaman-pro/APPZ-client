@@ -10,7 +10,6 @@ const EditProfile = () => {
         </h1>
         <form onSubmit={handleUpdateProfile} className="card-body">
           <fieldset className="fieldset">
-            {/* name */}
             <label className="label font-semibold">Name</label>
             <input
               name="name"
@@ -19,9 +18,7 @@ const EditProfile = () => {
               placeholder="Enter your name"
               required
             />
-            {/* {nameError && <p className="text-xs text-error">{nameError}</p>} */}
 
-            {/* Photo URL */}
             <label className="label font-semibold">Photo URL</label>
             <input
               name="photo"
@@ -30,8 +27,6 @@ const EditProfile = () => {
               placeholder="New photo url"
               required
             />
-
-            {/* {error && <p className="text-secondary text-sm">{error}</p>} */}
 
             <button
               type="submit"

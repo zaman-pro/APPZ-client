@@ -14,8 +14,6 @@ const Register = () => {
 
   const [ShowPassword, setShowPassword] = useState(false);
 
-  // console.log(location);
-
   useEffect(() => {
     if (user) {
       navigate(`${location.state ? location.state : "/profile"}`);
@@ -61,7 +59,6 @@ const Register = () => {
         </h1>
         <form onSubmit={handleRegister} className="card-body">
           <fieldset className="fieldset">
-            {/* name */}
             <label className="label font-semibold">Name</label>
             <input
               name="name"
@@ -70,9 +67,7 @@ const Register = () => {
               placeholder="Enter your name"
               required
             />
-            {/* {nameError && <p className="text-xs text-error">{nameError}</p>} */}
 
-            {/* Photo URL */}
             <label className="label font-semibold">Photo URL</label>
             <input
               name="photo"
@@ -81,7 +76,6 @@ const Register = () => {
               placeholder="Enter your photo url"
               required
             />
-            {/* email */}
             <label className="label font-semibold">Email</label>
             <input
               name="email"
@@ -90,7 +84,6 @@ const Register = () => {
               placeholder="Enter your email address"
               required
             />
-            {/* password */}
             <label className="label font-semibold">Password</label>
             <div className="relative z-50">
               <input
@@ -111,8 +104,6 @@ const Register = () => {
               </button>
             </div>
 
-            {/* {error && <p className="text-secondary text-sm">{error}</p>} */}
-
             <button
               type="submit"
               className="btn mt-4 bg-secondary/90 text-white"
@@ -120,7 +111,6 @@ const Register = () => {
               Register
             </button>
             <p className="text-center font-bold text-primary/60">Or</p>
-            {/* Google */}
             <button
               type="button"
               onClick={handleGoogleLogIn}

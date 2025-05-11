@@ -16,15 +16,12 @@ const AppDetails = () => {
     setIsInstalled(!isInstalled);
   };
 
-  // console.log(appsData, id, app);
-
   useEffect(() => {
     const appDetails = appsData.find((app) => app.id == id);
     setApp(appDetails);
   }, [id, appsData]);
   return (
     <div className="max-w-6xl mx-auto bg-white md:px-12 2xl:px-72 min-w-screen px-3 mt-2">
-      {/* banner */}
       <div className="md:hidden">
         <img
           className="w-full h-40 object-cover rounded-lg md:flex"
@@ -34,18 +31,14 @@ const AppDetails = () => {
       </div>
 
       <div className="md:flex gap-5 md:flex-row-reverse md:justify-between md:items-center mt-4">
-        {/* app icon md & lg */}
         <img
           src={app.thumbnail}
           alt={app.name}
           className="w-16 h-16 lg:w-61 md:w-44 lg:h-61 md:h-44 rounded-xl shadow-lg/20 hidden md:block"
         />
 
-        {/* app details */}
         <div className="flex flex-col">
-          {/* app details */}
           <div className=" flex gap-6">
-            {/* app icon */}
             <img
               src={app.thumbnail}
               alt={app.name}
@@ -61,7 +54,6 @@ const AppDetails = () => {
               <p className="text-accent text-xs">In-app purchases</p>
             </div>
           </div>
-          {/* app rating and dls */}
           <div className="flex gap-6 py-3 mt-4 mb-6 text-sm text-gray-700 md:justify-start justify-center">
             <div className="flex flex-col items-center gap-1">
               <p className="text-primary font-medium flex items-center">
@@ -87,7 +79,6 @@ const AppDetails = () => {
               </p>
             </div>
           </div>
-          {/* install / uninstall button */}
           <div className="flex flex-col md:flex-row items-center gap-4 md:gap-2 md:max-w-xs">
             <button
               onClick={handleInstall}

@@ -7,15 +7,12 @@ const Footer = () => {
   const { user } = use(AuthContext);
   return (
     <div className="bg-secondary/10">
-      {/* Top Section */}
       <footer className="flex flex-col md:flex-row justify-between md:items-start mx-auto p-4 md:px-20 md:py-10 gap-10">
-        {/* Branding */}
         <div>
           <a className="text-4xl text-secondary font-bold italic">APPZ</a>
           <p className="text-accent italic">Your AppHub. No Cap.</p>
         </div>
 
-        {/* Navigation Links */}
         <div>
           <h6 className="text-xl font-semibold text-primary/80">
             Essential Links
@@ -49,7 +46,6 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Legal and Developer Links */}
         <div>
           <h6 className="text-xl font-semibold text-primary/80">
             Legal & Resources
@@ -71,10 +67,8 @@ const Footer = () => {
         </div>
       </footer>
 
-      {/* Divider */}
       <div className="border border-primary/50 mx-4 md:mx-20"></div>
 
-      {/* Bottom Section */}
       <footer className="items-center py-4 md:py-8 md:px-20">
         <div className="flex flex-col md:flex-row justify-between items-center gap-5 text-center text-accent">
           <p className="text-xs">

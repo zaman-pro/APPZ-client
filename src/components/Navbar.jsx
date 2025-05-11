@@ -10,8 +10,6 @@ const Navbar = () => {
   const location = useLocation();
   const { user, logOut } = use(AuthContext);
 
-  // console.log(user.photoUrl);
-
   const handleLogout = () => {
     logOut()
       .then(() => {
@@ -22,8 +20,6 @@ const Navbar = () => {
         toast.error("Something is wrong.");
       });
   };
-
-  // console.log(user);
   const links = (
     <>
       <li>

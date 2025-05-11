@@ -27,11 +27,7 @@ const Profile = () => {
           {user?.email}
         </p>
 
-        <Link
-          // state={location.state}
-          to="/edit/profile"
-          className="flex justify-center items-center"
-        >
+        <Link to="/edit/profile" className="flex justify-center items-center">
           <button type="submit" className="btn bg-secondary/90 text-white">
             Edit Profile
           </button>
