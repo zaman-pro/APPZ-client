@@ -4,9 +4,10 @@ import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../provider/AuthProvider";
 import useTitle from "../utils/useTitle";
 import { FaEye, FaEyeSlash, FaRegEye, FaRegEyeSlash } from "react-icons/fa6";
+import toast from "react-hot-toast";
 
 const Login = () => {
-  const { user, logIn } = use(AuthContext);
+  const { user, logIn, googleLogIn } = use(AuthContext);
   const location = useLocation();
   const navigate = useNavigate();
   useTitle("Login - APPZ");
@@ -27,20 +28,27 @@ const Login = () => {
     const email = form.email.value;
     const password = form.password.value;
 
-    // console.log(email, password);
-
     logIn(email, password)
-      .then((result) => {
-        const user = result.user;
-        console.log(user);
-        navigate(`${location.state ? location.state : "/"}`);
+      .then(() => {
+        toast.success("Login successful!");
       })
       .catch((error) => {
-        const errorCode = error.code;
-        const errorMessage = error.message;
-        console.log(errorCode, errorMessage);
+        console.log(error);
+        toast.error("Please try again.");
       });
   };
+
+  const handleGoogleLogIn = () => {
+    googleLogIn()
+      .then(() => {
+        toast.success("Login successful!");
+      })
+      .catch((error) => {
+        console.log(error);
+        toast.error("Please try again.");
+      });
+  };
+
   return (
     <div className="flex justify-center items-center min-h-screen p-2">
       <div className="card w-full max-w-sm shrink-0 py-5 border-2 border-secondary/30 rounded-xl">
@@ -92,7 +100,11 @@ const Login = () => {
             </button>
             <p className="text-center font-bold text-primary/60">Or</p>
             {/* Google */}
-            <button className="btn bg-white text-black border-[#e5e5e5]">
+            <button
+              type="button"
+              onClick={handleGoogleLogIn}
+              className="btn bg-white text-black border-[#e5e5e5]"
+            >
               <FcGoogle size={20} />
               Login with Google
             </button>

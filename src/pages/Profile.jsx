@@ -9,10 +9,13 @@ const Profile = () => {
   useTitle("Profile - APPZ");
   return (
     <div className="flex justify-center items-center min-h-screen p-2">
-      <div className="card w-full max-w-sm shrink-0 py-5 border-2 border-secondary/30 rounded-xl space-y-5">
-        <h1 className="text-primary text-center text-2xl md:text-4xl font-bold">
-          Welcome <span className=" text-secondary italic">{user?.name}</span>
-        </h1>
+      <div className="card w-full max-w-sm shrink-0 py-5 border-2 border-secondary/30 rounded-xl gap-5">
+        <div className="text-center text-2xl font-bold">
+          <h2 className="text-primary">Welcome</h2>
+          <h1 className="md:text-3xl text-secondary italic">
+            {user?.displayName}
+          </h1>
+        </div>
 
         <div className="avatar flex justify-center">
           <div className="lg:w-32 w-24 rounded-full">

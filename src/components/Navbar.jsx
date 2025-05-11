@@ -4,6 +4,7 @@ import { Link, NavLink, useLocation } from "react-router";
 
 import "../index.css";
 import { AuthContext } from "../provider/AuthProvider";
+import toast from "react-hot-toast";
 
 const Navbar = () => {
   const location = useLocation();
@@ -14,10 +15,11 @@ const Navbar = () => {
   const handleLogout = () => {
     logOut()
       .then(() => {
-        console.log("logout successful.");
+        toast.success("Logout successful!");
       })
       .catch((error) => {
         console.log(error);
+        toast.error("Something is wrong.");
       });
   };
 
@@ -66,7 +68,10 @@ const Navbar = () => {
         <ul className="menu menu-horizontal px-1">{links}</ul>
       </div>
       <div className="navbar-end">
-        <div className="lg:tooltip lg:tooltip-bottom" data-tip={user?.email}>
+        <div
+          className="lg:tooltip lg:tooltip-bottom"
+          data-tip={user?.displayName}
+        >
           <img
             className="w-10"
             src="https://i.ibb.co.com/Cs13Xyvv/icons8-avatar-96.png"
