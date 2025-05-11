@@ -9,7 +9,7 @@ const getCategoryApps = (data, categoryName) => {
   return data.filter((app) => app.category === categoryName).slice(0, 16);
 };
 
-const getSuggestedApps = (data) => {
+const getpromotionsApps = (data) => {
   return [...data]
     .sort((a, b) => {
       if (b.downloads === a.downloads) {
@@ -38,16 +38,16 @@ const Home = () => {
   const educationApps = getCategoryApps(appsData, "Education");
   const gamingApps = getCategoryApps(appsData, "Gaming");
   const productivityApps = getCategoryApps(appsData, "Productivity");
-  const suggestedApps = getSuggestedApps(appsData);
+  const promotionsApps = getpromotionsApps(appsData);
 
   return (
     <div className="p-4 space-y-5 md:space-y-10 lg:px-28">
-      <Slider title="Sponsored" suggestedApps={suggestedApps}></Slider>
+      <Slider title="Promotions" promotionsApps={promotionsApps}></Slider>
       <AppCategory title="Trending" apps={trendingApps} />
       <AppCategory title="Productivity" apps={productivityApps} />
       <AppCategory title="Education" apps={educationApps} />
       <AppCategory title="Gaming" apps={gamingApps} />
-      <AppCategory title="Suggested for you" apps={suggestedApps} />
+      <AppCategory title="Suggested for you" apps={promotionsApps} />
     </div>
   );
 };

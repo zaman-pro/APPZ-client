@@ -6,7 +6,7 @@ import "swiper/css/navigation";
 import { Autoplay, Navigation } from "swiper/modules";
 import AppCard from "../AppCard";
 
-const Slider = ({ title, suggestedApps }) => {
+const Slider = ({ title, promotionsApps }) => {
   return (
     <div className="">
       <h2 className="text-sm font-semibold mb-2 md:mb-4 text-accent/80">
@@ -35,7 +35,7 @@ const Slider = ({ title, suggestedApps }) => {
         modules={[Autoplay, Navigation]}
         className="mySwiper customSwiper"
       >
-        {suggestedApps.map((app) => (
+        {promotionsApps.map((app) => (
           <SwiperSlide key={app.id}>
             <AppCard app={app} isSlider={true}></AppCard>
           </SwiperSlide>

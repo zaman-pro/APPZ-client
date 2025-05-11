@@ -7,7 +7,8 @@ import { FaEye, FaEyeSlash } from "react-icons/fa6";
 import toast from "react-hot-toast";
 
 const Register = () => {
-  const { createUser, user, setUser, googleLogIn } = use(AuthContext);
+  const { createUser, user, setUser, googleLogIn, updateUser } =
+    use(AuthContext);
   const location = useLocation();
   const navigate = useNavigate();
   useTitle("Register - My App");
@@ -31,8 +32,17 @@ const Register = () => {
     createUser(email, password)
       .then((result) => {
         const user = result.user;
-        setUser(user);
-        toast.success("Login successful!");
+        updateUser({ displayName: name, photoURL: photo })
+          .then(() => {
+            setUser({ ...user, displayName: name, photoURL: photo });
+          })
+          .catch((error) => {
+            console.log(error);
+            setUser(user);
+            toast.error("Please try again.");
+          });
+
+        toast.success("Register successful!");
       })
       .catch((error) => {
         console.log(error);

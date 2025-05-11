@@ -29,11 +29,9 @@ const Navbar = () => {
       </li>
 
       <li>
-        {user && (
-          <NavLink className="text-lg font-medium" to="/profile">
-            Profile
-          </NavLink>
-        )}
+        <NavLink className="text-lg font-medium" to="/profile">
+          Profile
+        </NavLink>
       </li>
     </>
   );
