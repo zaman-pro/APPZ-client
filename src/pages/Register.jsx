@@ -1,14 +1,17 @@
-import React, { use, useEffect } from "react";
+import React, { use, useEffect, useState } from "react";
 import { FcGoogle } from "react-icons/fc";
 import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../provider/AuthProvider";
 import useTitle from "../utils/useTitle";
+import { FaEye, FaEyeSlash } from "react-icons/fa6";
 
 const Register = () => {
   const { createUser, user, setUser } = use(AuthContext);
   const location = useLocation();
   const navigate = useNavigate();
   useTitle("Register - My App");
+
+  const [ShowPassword, setShowPassword] = useState(false);
 
   // console.log(location);
 
@@ -80,13 +83,24 @@ const Register = () => {
             />
             {/* password */}
             <label className="label font-semibold">Password</label>
-            <input
-              name="password"
-              type="password"
-              className="input w-full"
-              placeholder="Enter your password"
-              required
-            />
+            <div className="relative z-50">
+              <input
+                name="password"
+                type={ShowPassword ? "test" : "password"}
+                className="input w-full"
+                placeholder="Enter your password"
+                required
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  setShowPassword(!ShowPassword);
+                }}
+                className="hover:bg-accent/20 rounded-full p-1.5 text-base text-secondary absolute right-3 top-1/2 -translate-y-1/2 transition-colors duration-300 ease-in-out"
+              >
+                {ShowPassword ? <FaEyeSlash /> : <FaEye />}
+              </button>
+            </div>
 
             {/* {error && <p className="text-secondary text-sm">{error}</p>} */}
 
