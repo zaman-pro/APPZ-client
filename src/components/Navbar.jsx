@@ -33,6 +33,12 @@ const Navbar = () => {
           Profile
         </NavLink>
       </li>
+
+      <li>
+        <NavLink className="text-lg font-medium" to="/wishlist">
+          Wishlist
+        </NavLink>
+      </li>
     </>
   );
   return (

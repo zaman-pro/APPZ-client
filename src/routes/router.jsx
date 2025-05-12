@@ -10,6 +10,7 @@ import PrivateRoute from "../provider/PrivateRoute";
 import Profile from "../pages/Profile";
 import EditProfile from "../pages/EditProfile";
 import ForgotPassword from "../components/ForgotPassword";
+import Wishlist from "../pages/WishList";
 
 const router = createBrowserRouter([
   {
@@ -48,6 +49,14 @@ const router = createBrowserRouter([
         element: (
           <PrivateRoute>
             <EditProfile></EditProfile>
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "/wishlist",
+        element: (
+          <PrivateRoute>
+            <Wishlist></Wishlist>
           </PrivateRoute>
         ),
       },

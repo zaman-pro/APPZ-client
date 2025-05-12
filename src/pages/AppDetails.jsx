@@ -5,6 +5,8 @@ import formatNumber from "../utils/formatNumber";
 import useTitle from "../utils/useTitle";
 import { AuthContext } from "../provider/AuthProvider";
 import StarRating from "../components/StarRating";
+import toast from "react-hot-toast";
+import { FaBookmark, FaRegBookmark } from "react-icons/fa";
 
 const AppDetails = () => {
   const appsData = useLoaderData();
@@ -16,6 +18,7 @@ const AppDetails = () => {
   const [reviews, setReviews] = useState([]);
   const [reviewText, setReviewText] = useState("");
   const [reviewRating, setReviewRating] = useState(1);
+  const [inWishlist, setInWishlist] = useState(false);
 
   useTitle(`${app.name} - APPZ`);
 
@@ -23,6 +26,11 @@ const AppDetails = () => {
     const appDetails = appsData.find((app) => app.id == id);
     setApp(appDetails || {});
   }, [id, appsData]);
+
+  useEffect(() => {
+    const stored = JSON.parse(localStorage.getItem("wishlist")) || [];
+    setInWishlist(stored.some((item) => item.id == id));
+  }, [id]);
 
   if (!user) {
     return <Navigate to="/login" replace />;
@@ -32,6 +40,21 @@ const AppDetails = () => {
     const nextState = !isInstalled;
     setIsInstalled(nextState);
     if (nextState) setEverInstalled(true);
+  };
+
+  const handleWishlist = () => {
+    const stored = JSON.parse(localStorage.getItem("wishlist")) || [];
+    if (inWishlist) {
+      const updated = stored.filter((item) => item.id !== app.id);
+      localStorage.setItem("wishlist", JSON.stringify(updated));
+      setInWishlist(false);
+      toast.error("Removed from wishlist");
+    } else {
+      const updated = [...stored, app];
+      localStorage.setItem("wishlist", JSON.stringify(updated));
+      setInWishlist(true);
+      toast.success("Added to wishlist");
+    }
   };
 
   const handleSubmitReview = (e) => {
@@ -61,7 +84,6 @@ const AppDetails = () => {
       </div>
 
       <div className="md:flex gap-5 md:flex-row-reverse md:justify-between md:items-start mt-3">
-        {/* thumbnail */}
         <img
           src={app.thumbnail}
           alt={app.name}
@@ -122,14 +144,24 @@ const AppDetails = () => {
             >
               {isInstalled ? "Uninstall" : "Install"}
             </button>
+
             {isInstalled ? (
               <button className="text-secondary/90 hover:underline text-sm md:p-3 flex gap-1 items-center">
                 <IoMdShare size={24} /> <span className="md:hidden">Share</span>
               </button>
             ) : (
-              <button className="text-secondary/90 hover:underline text-sm md:p-3 flex gap-1 items-center">
-                <IoMdBookmark size={24} />{" "}
-                <span className="md:hidden">Wishlist</span>
+              <button
+                onClick={handleWishlist}
+                className="text-secondary/90 hover:underline text-sm md:p-3 flex gap-1 items-center"
+              >
+                {inWishlist ? (
+                  <FaBookmark size={24} />
+                ) : (
+                  <FaRegBookmark size={24} />
+                )}
+                <span className="md:hidden">
+                  {inWishlist ? "Wishlisted" : "Wishlist"}
+                </span>
               </button>
             )}
           </div>
@@ -163,7 +195,6 @@ const AppDetails = () => {
               />
               <div className="flex flex-col gap-2">
                 <span className="font-medium text-primary">Rating:</span>
-                {/* rating options */}
                 <div className="flex gap-2">
                   {[1, 2, 3, 4, 5].map((n) => (
                     <label key={n} className="flex flex-col items-center gap-1">
@@ -199,7 +230,6 @@ const AppDetails = () => {
             <div className="mt-5">
               <h3 className="text-lg font-medium text-primary">Reviews</h3>
               <ul className="space-y-4 mt-4">
-                {/* local reviews */}
                 {reviews.map((r, i) => (
                   <li
                     key={i}
@@ -212,7 +242,6 @@ const AppDetails = () => {
                     <p className="mt-2 text-accent">{r.comment}</p>
                   </li>
                 ))}
-                {/* preloaded reviews */}
                 {app.reviews?.map((r, i) => (
                   <li
                     key={`app-${i}`}
