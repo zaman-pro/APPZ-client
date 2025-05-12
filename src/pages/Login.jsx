@@ -70,7 +70,7 @@ const Login = () => {
             />
 
             <label className="label font-semibold">Password</label>
-            <div className="relative z-50">
+            <div className="relative">
               <input
                 name="password"
                 type={ShowPassword ? "text" : "password"}
