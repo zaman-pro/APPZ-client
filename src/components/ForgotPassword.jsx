@@ -1,4 +1,3 @@
-// src/pages/ForgotPassword.jsx
 import React, { useState, useContext } from "react";
 import { AuthContext } from "../provider/AuthProvider";
 import toast from "react-hot-toast";
