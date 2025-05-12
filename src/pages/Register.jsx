@@ -7,7 +7,7 @@ import { FaEye, FaEyeSlash } from "react-icons/fa6";
 import toast from "react-hot-toast";
 
 const Register = () => {
-  const { createUser, user, setUser, googleLogIn, updateUser } =
+  const { createUser, user, setUser, googleLogIn, updateUser, passwordRegex } =
     use(AuthContext);
   const location = useLocation();
   const navigate = useNavigate();
@@ -29,35 +29,41 @@ const Register = () => {
     const email = form.email.value;
     const password = form.password.value;
 
+    if (!passwordRegex.test(password)) {
+      toast.error(
+        "Password must be at least 6 characters and include both uppercase and lowercase letters."
+      );
+      return;
+    }
+
     createUser(email, password)
       .then((result) => {
         const user = result.user;
         updateUser({ displayName: name, photoURL: photo })
           .then(() => {
             setUser({ ...user, displayName: name, photoURL: photo });
+            toast.success("Register successful!");
           })
           .catch((error) => {
             console.log(error);
             setUser(user);
-            toast.error("Please try again.");
+            toast.error("Profile update failed. Please try again.");
           });
-
-        toast.success("Register successful!");
       })
       .catch((error) => {
         console.log(error);
-        toast.error("Please try again.");
+        toast.error(error.message || "Registration failed. Please try again.");
       });
   };
 
   const handleGoogleLogIn = () => {
     googleLogIn()
       .then(() => {
-        toast.success("Successful");
+        toast.success("Login with Google successful!");
       })
       .catch((error) => {
         console.log(error);
-        toast.error("Something is wrong");
+        toast.error("Google login failed. Please try again.");
       });
   };
 
@@ -86,6 +92,7 @@ const Register = () => {
               placeholder="Enter your photo url"
               required
             />
+
             <label className="label font-semibold">Email</label>
             <input
               name="email"
@@ -94,20 +101,19 @@ const Register = () => {
               placeholder="Enter your email address"
               required
             />
+
             <label className="label font-semibold">Password</label>
             <div className="relative z-50">
               <input
                 name="password"
-                type={ShowPassword ? "test" : "password"}
+                type={ShowPassword ? "text" : "password"}
                 className="input w-full"
                 placeholder="Enter your password"
                 required
               />
               <button
                 type="button"
-                onClick={() => {
-                  setShowPassword(!ShowPassword);
-                }}
+                onClick={() => setShowPassword(!ShowPassword)}
                 className="hover:bg-accent/20 rounded-full p-1.5 text-base text-secondary absolute right-3 top-1/2 -translate-y-1/2 transition-colors duration-300 ease-in-out"
               >
                 {ShowPassword ? <FaEyeSlash /> : <FaEye />}
@@ -131,7 +137,7 @@ const Register = () => {
             </button>
           </fieldset>
           <p className="font-medium text-center text-accent">
-            Already have an account ?{" "}
+            Already have an account?{" "}
             <Link className="text-secondary" to="/login">
               Login
             </Link>

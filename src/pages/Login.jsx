@@ -3,7 +3,7 @@ import { FcGoogle } from "react-icons/fc";
 import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../provider/AuthProvider";
 import useTitle from "../utils/useTitle";
-import { FaEye, FaEyeSlash, FaRegEye, FaRegEyeSlash } from "react-icons/fa6";
+import { FaEye, FaEyeSlash } from "react-icons/fa6";
 import toast from "react-hot-toast";
 
 const Login = () => {
@@ -26,24 +26,29 @@ const Login = () => {
     const email = form.email.value;
     const password = form.password.value;
 
+    if (!email || !password) {
+      toast.error("Please fill in all fields.");
+      return;
+    }
+
     logIn(email, password)
       .then(() => {
         toast.success("Login successful!");
       })
       .catch((error) => {
         console.log(error);
-        toast.error("Please try again.");
+        toast.error("Please check your credentials.");
       });
   };
 
   const handleGoogleLogIn = () => {
     googleLogIn()
       .then(() => {
-        toast.success("Login successful!");
+        toast.success("Login with Google successful!");
       })
       .catch((error) => {
         console.log(error);
-        toast.error("Please try again.");
+        toast.error("Google login failed. Please try again.");
       });
   };
 
@@ -63,25 +68,25 @@ const Login = () => {
               placeholder="Enter your email address"
               required
             />
+
             <label className="label font-semibold">Password</label>
             <div className="relative z-50">
               <input
                 name="password"
-                type={ShowPassword ? "test" : "password"}
+                type={ShowPassword ? "text" : "password"}
                 className="input w-full"
                 placeholder="Enter your password"
                 required
               />
               <button
                 type="button"
-                onClick={() => {
-                  setShowPassword(!ShowPassword);
-                }}
+                onClick={() => setShowPassword(!ShowPassword)}
                 className="hover:bg-accent/20 rounded-full p-1.5 text-base text-secondary absolute right-3 top-1/2 -translate-y-1/2 transition-colors duration-300 ease-in-out"
               >
                 {ShowPassword ? <FaEyeSlash /> : <FaEye />}
               </button>
             </div>
+
             <div>
               <Link
                 to="/forgot-password"
@@ -98,6 +103,7 @@ const Login = () => {
             >
               Login
             </button>
+
             <p className="text-center font-bold text-primary/60">Or</p>
             <button
               type="button"
@@ -108,8 +114,9 @@ const Login = () => {
               Login with Google
             </button>
           </fieldset>
+
           <p className="font-medium text-center text-accent">
-            Dont't Have An Account ?{" "}
+            Don't have an account?{" "}
             <Link
               state={location.state}
               to="/register"

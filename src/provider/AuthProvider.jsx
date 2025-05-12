@@ -49,6 +49,8 @@ const AuthProvider = ({ children }) => {
     return sendPasswordResetEmail(auth, email).finally(() => setLoading(false));
   };
 
+  const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z]).{6,}$/;
+
   useEffect(() => {
     const unSubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
@@ -70,6 +72,7 @@ const AuthProvider = ({ children }) => {
     googleLogIn,
     updateUser,
     resetPassword,
+    passwordRegex,
   };
   return <AuthContext value={authData}>{children}</AuthContext>;
 };
