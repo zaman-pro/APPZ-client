@@ -8,9 +8,10 @@ A React-based App Store platform where users can discover, install, and review a
 
 ---
 
-## Project Purpose
+## Project git
 
 To create a user-focused App Store SPA (Single Page Application) that allows:
+
 - Discovering categorized apps
 - Installing/uninstalling apps
 - Submitting reviews (only after installation)
@@ -21,21 +22,21 @@ To create a user-focused App Store SPA (Single Page Application) that allows:
 
 ## Key Features
 
-1. Navbar with conditional UI for logged-in vs. guest users  
+1. Navbar with conditional UI for logged-in vs. guest users
 2. Dynamic homepage with:
    - Hero slider for promotions
    - Trending apps section
    - Category-wise app display
-   - One additional custom section  
+   - One additional custom section
 3. App details page:
    - Protected route
    - Install/uninstall toggle
-   - Submit review (rating + comment)  
+   - Submit review (rating + comment)
 4. Authentication:
    - Email/password login & register
    - Google OAuth
    - Password validation
-   - Forget password (no email verification required)  
+   - Forget password (no email verification required)
 5. My Profile page:
    - View and update user info via Firebase
 6. Dynamic page titles using `react-helmet`
@@ -48,21 +49,45 @@ To create a user-focused App Store SPA (Single Page Application) that allows:
 
 ## NPM Packages Used
 
-
-- **React Router**: Routing and protected routes  
-- **Firebase**: Authentication and user management  
-- **React Icons**: Icon set for UI elements  
-- **Tailwind CSS**: Utility-first CSS framework  
-- **DaisyUI**: Tailwind component library  
+- **React Router**: Routing and protected routes
+- **Firebase**: Authentication and user management
+- **React Icons**: Icon set for UI elements
+- **Tailwind CSS**: Utility-first CSS framework
+- **DaisyUI**: Tailwind component library
 - **Swiper**: For homepage slider
 
 ---
 
-## Developer Notes
+To install dependencies separately, use:
 
-- Firebase config is secured using environment variables.
-- All private routes are protected and persist user state.
-- Hosted on Netlify with authorized domain in Firebase.
-- At least 10 meaningful commits with descriptive messages were made.
+```sh
+npm install <package-name>
+```
+
+## Installation and Setup:
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/zaman-pro/APPZ-client.git
+   ```
+2. Navigate to the project directory:
+   ```bash
+   cd APPZ-client
+   ```
+3. Install dependencies:
+   ```bash
+   npm install
+   ```
+4. Configure environment variables:
+   - Add a `.env.local` file with necessary keys (e.g., firebase config keys).
+5. Start the development server:
+   ```bash
+   npm run dev
+   ```
+
+## Contribution Guidelines:
+
+- Fork the repository and create a new branch for your feature.
+- Submit a pull request with detailed information about your changes.
 
 ---
